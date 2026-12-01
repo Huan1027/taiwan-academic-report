@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "R001",
+      "location": {
+        "section": "結果",
+        "page": null,
+        "paragraph": "p4"
+      },
+      "original": "系統已通過實機測試",
+      "issue": "未提供測試紀錄",
+      "category": "C",
+      "basis": {
+        "source": "本次提交的合成報告",
+        "location": "結果節",
+        "version": null,
+        "url": null
+      },
+      "evidence": [],
+      "confirmation": "insufficient-evidence",
+      "severity": "待確認",
+      "suggestion": "提供實機測試條件、原始紀錄與結果，或改為待驗證。",
+      "needs_confirmation": true
+    }
+  ]
+}

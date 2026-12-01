@@ -1,0 +1,425 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "report-profile",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "profile_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "report_type": {
+      "enum": [
+        "capstone",
+        "competition",
+        "course-report",
+        "master-thesis",
+        "journal-paper",
+        "technical-report",
+        "research-proposal",
+        "experiment-report"
+      ]
+    },
+    "language": {
+      "const": "zh-TW"
+    },
+    "page": {
+      "type": "object",
+      "properties": {
+        "paper": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "orientation": {
+          "enum": [
+            "portrait",
+            "landscape",
+            null
+          ]
+        },
+        "width_cm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "height_cm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "margins_cm": {
+          "type": "object",
+          "properties": {
+            "top": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "right": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "bottom": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "left": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            }
+          },
+          "required": [],
+          "additionalProperties": true
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "sections": {
+      "type": "object",
+      "properties": {
+        "columns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 45
+        },
+        "items": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "typography": {
+      "type": "object",
+      "properties": {
+        "east_asia": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "latin": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "body_pt": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "headings": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": true
+    },
+    "paragraphs": {
+      "type": "object",
+      "properties": {
+        "line_multiple": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "alignment": {
+          "enum": [
+            "left",
+            "center",
+            "right",
+            "both",
+            "distribute",
+            null
+          ]
+        },
+        "before_pt": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "after_pt": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "first_line_cm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "tables": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": true
+    },
+    "figures": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": true
+    },
+    "captions": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": true
+    },
+    "equations": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": true
+    },
+    "citations": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": true
+    },
+    "bibliography": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": true
+    },
+    "headers_footers": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": true
+    },
+    "numbering": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": true
+    },
+    "preservation": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": true
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "enum": [
+              "formal",
+              "explicit",
+              "template",
+              "existing",
+              "confirmed-profile",
+              "default"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "confirmed",
+              "observed",
+              "unresolved",
+              "default"
+            ]
+          },
+          "value": {}
+        },
+        "required": [
+          "kind",
+          "id",
+          "source",
+          "location",
+          "method",
+          "status",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string",
+            "minLength": 1
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "formal",
+                    "explicit",
+                    "template",
+                    "existing",
+                    "confirmed-profile",
+                    "default"
+                  ]
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "location": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "method": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "status": {
+                  "enum": [
+                    "confirmed",
+                    "observed",
+                    "unresolved",
+                    "default"
+                  ]
+                },
+                "value": {}
+              },
+              "required": [
+                "kind",
+                "id",
+                "source",
+                "location",
+                "method",
+                "status",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 2
+          },
+          "selected": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "needs_confirmation": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "field",
+          "candidates",
+          "selected",
+          "reason",
+          "needs_confirmation"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "profile_name",
+    "report_type",
+    "language",
+    "page",
+    "sections",
+    "typography",
+    "headings",
+    "paragraphs",
+    "tables",
+    "figures",
+    "captions",
+    "equations",
+    "citations",
+    "bibliography",
+    "headers_footers",
+    "numbering",
+    "preservation",
+    "provenance",
+    "unresolved",
+    "conflicts"
+  ],
+  "additionalProperties": false
+}

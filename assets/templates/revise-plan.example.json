@@ -1,0 +1,14 @@
+{
+  "approved": true,
+  "allowed_paragraphs": [
+    "p3"
+  ],
+  "operations": [
+    {
+      "paragraph": "p3",
+      "before": "本範例說明如何記錄取樣方法",
+      "after": "本範例示範取樣方法的紀錄格式",
+      "advisor_id": "A001"
+    }
+  ]
+}

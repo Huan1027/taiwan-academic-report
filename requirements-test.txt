@@ -1,0 +1,9 @@
+-r requirements.txt
+pdfplumber
+pandas
+numpy
+scipy
+matplotlib
+openpyxl
+pytest
+reportlab

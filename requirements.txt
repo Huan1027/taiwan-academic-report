@@ -1,0 +1,9 @@
+# Core dependencies. Tested Python 3.12 resolution in requirements-lock.txt.
+-c requirements-lock.txt
+python-docx
+lxml
+PyYAML
+jsonschema
+pypdf
+tzdata
+defusedxml

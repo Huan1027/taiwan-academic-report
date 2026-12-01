@@ -1,0 +1,36 @@
+schema_version: 1
+profile_name: 台灣學術報告技能通用備援格式
+report_type: technical-report
+language: zh-TW
+page:
+  paper: A4
+  orientation: portrait
+  width_cm: 21
+  height_cm: 29.7
+  margins_cm:
+    top: 2.54
+    right: 2.54
+    bottom: 2.54
+    left: 2.54
+sections:
+  columns: 1
+typography:
+  east_asia: 新細明體
+  latin: Times New Roman
+  body_pt: 12
+headings: {}
+paragraphs:
+  line_multiple: 1.5
+tables: {}
+figures: {}
+captions: {}
+equations: {}
+citations: {}
+bibliography: {}
+headers_footers: {}
+numbering: {}
+preservation:
+  original: true
+provenance: {}
+unresolved: []
+conflicts: []

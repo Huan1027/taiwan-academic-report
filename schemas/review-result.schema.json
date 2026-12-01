@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "review-result",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "reviewed": {"type": "string", "minLength": 1},
+        "limitations": {"type": ["string", "null"]}
+      },
+      "required": ["reviewed", "limitations"],
+      "additionalProperties": false
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "location": {
+            "type": "object",
+            "properties": {
+              "section": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "page": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "paragraph": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "section",
+              "page",
+              "paragraph"
+            ],
+            "additionalProperties": false
+          },
+          "original": {
+            "type": "string"
+          },
+          "issue": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ]
+          },
+          "basis": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "location": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "source",
+              "location",
+              "version",
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "confirmation": {
+            "enum": [
+              "confirmed-error",
+              "insufficient-evidence",
+              "observed",
+              "subjective"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "必要修改",
+              "建議修改",
+              "選擇性修改",
+              "待確認"
+            ]
+          },
+          "suggestion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "needs_confirmation": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "location",
+          "original",
+          "issue",
+          "category",
+          "basis",
+          "evidence",
+          "confirmation",
+          "severity",
+          "suggestion",
+          "needs_confirmation"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "A"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "basis": {
+                  "properties": {
+                    "version": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "F"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "severity": {
+                  "enum": [
+                    "選擇性修改",
+                    "待確認"
+                  ]
+                },
+                "confirmation": {
+                  "const": "subjective"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "confirmation": {
+                  "const": "insufficient-evidence"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "severity": {
+                  "const": "待確認"
+                },
+                "needs_confirmation": {
+                  "const": true
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "confirmation": {
+                  "const": "confirmed-error"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "evidence": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "items"
+  ],
+  "additionalProperties": false
+}

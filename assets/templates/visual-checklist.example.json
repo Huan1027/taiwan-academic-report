@@ -1,0 +1,19 @@
+{
+  "reviewer": "逐頁檢查者",
+  "pages": {
+    "1": {
+      "sha256": "填入 render-result.json 中該頁 PNG 的 SHA-256",
+      "notes": "填入頁面實際觀察；不適用項目說明原因",
+      "checks": {
+        "blank_pages": "UNVERIFIED",
+        "text_overflow": "UNVERIFIED",
+        "tables": "UNVERIFIED",
+        "images": "UNVERIFIED",
+        "sections": "UNVERIFIED",
+        "captions": "UNVERIFIED",
+        "headers_footers_fonts": "UNVERIFIED",
+        "page_breaks": "UNVERIFIED"
+      }
+    }
+  }
+}

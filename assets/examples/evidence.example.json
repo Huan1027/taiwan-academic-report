@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "E-SYN-01",
+      "type": "original",
+      "source": "assets/examples/synthetic-series.csv",
+      "location": "列 2–7",
+      "summary": "供重現統計腳本的合成數值",
+      "status": "observed"
+    }
+  ]
+}

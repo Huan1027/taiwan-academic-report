@@ -1,0 +1,12 @@
+# 格式來源輸入範例，使用 resolve_profile.py --source
+kind: explicit
+id: example-instructor
+source: 課程作業說明（合成範例）
+location: 第 2 條
+method: 人工核對
+status: confirmed
+fields:
+  typography:
+    body_pt: 11
+  paragraphs:
+    line_multiple: 2

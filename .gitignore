@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.academic-report/
+dist/
+build/
+*.egg-info/
+.env
+.env.*
+profiles/schools/*.yaml
+profiles/custom/
+*.pyc
+.ruff_cache/
+.runtime/
+.agents/
+.claude/
+.codex/

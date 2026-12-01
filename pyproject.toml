@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taiwan-academic-report"
+version = "1.0.0"
+description = "台灣繁體中文學術報告 Agent Skill 與本機工具"
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+dependencies = [
+    "python-docx>=1.2,<2",
+    "lxml>=6.1,<7",
+    "PyYAML>=6.0.3,<7",
+    "jsonschema>=4.25,<5",
+    "pypdf>=6.10,<8",
+    "tzdata",
+    "defusedxml>=0.7,<1",
+]
+
+[project.optional-dependencies]
+pdf = ["pdfplumber>=0.11.9,<0.12"]
+science = ["pandas>=2.3,<4", "numpy>=2.2,<3", "scipy>=1.15,<2", "matplotlib>=3.10,<4", "openpyxl>=3.1.5,<4"]
+word = ["pywin32>=310; platform_system == 'Windows'"]
+dev = ["pytest>=8,<10", "reportlab>=4.4,<6"]
+
+[tool.setuptools]
+packages = ["taiwan_academic_report"]
+package-dir = {taiwan_academic_report = "."}
+include-package-data = false
+
+[tool.setuptools.package-data]
+taiwan_academic_report = [
+  "SKILL.md", "README.md", "CHANGELOG.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "acceptance.md",
+  "upstream.lock.yaml", "requirements*.txt", "pyproject.toml",
+  "scripts/*.py", "installers/*.py", "installers/*.ps1", "installers/*.sh", "schemas/*.json",
+  "profiles/default.yaml", "profiles/custom.example.yaml", "profiles/schools/README.md",
+  "references/*.md", "references/*/*.md", "references/*/*.yaml", "assets/*/*.json", "assets/*/*.csv",
+  "assets/*/*.md", "assets/*/*.txt", "tests/evals/*.md", "tests/evals/probe_codex.py"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["live: opt-in public network smoke test", "visual: optional renderer integration"]
