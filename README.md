@@ -39,11 +39,50 @@ ACADEMIC_REPORT_PYTHON="$PWD/.venv/bin/python" sh installers/install.sh --platfo
 
 單平台選 `codex` 或 `claude`。專案層級安裝至專案中的 `.agents/skills` 或 `.claude/skills`。明確需要使用者層級時指定 `-Scope user` 或 `--scope user`，目錄改為使用者家目錄下相同相對位置。從專案啟動新工作階段。Codex 可用 `$taiwan-academic-report` 選取，Claude Code 可用 `/taiwan-academic-report`。 [Agent Skills 規格](https://agentskills.io/specification) · [Codex 安裝位置](https://developers.openai.com/api/reference/cli) · [Claude Code 技能](https://code.claude.com/docs/en/skills)
 
-從研究專案開啟 Codex 後，可先嘗試以下提示：`$taiwan-academic-report 請檢查 report.docx 的論證、證據與引用，只交付審查結果，保留原稿。`
-
 安裝器使用同一發布來源，複製後逐檔核對 SHA-256。相同版本重跑會辨識已安裝。授權更新用 `-Replace` 或 `--replace`。本機已改或非本套件安裝時先保留現況。上游獨立存在，可用 `resolve_upstream.py` 檢查內容。解除安裝使用同版本的原始發布來源與 `installers/uninstall.ps1`，或 `python installers/manage_skill.py uninstall`，沿用平台、範圍和專案參數並先做 dry-run。解除時已變更或未追蹤檔案會保留。
 
 選配功能可使用 `python -m pip install -c requirements-lock.txt ".[pdf,science]"`，或在 Windows 自行允許 Word COM 時用 `python -m pip install -c requirements-lock.txt ".[word]"`。Microsoft Word、LibreOffice、Poppler、Tesseract 與字型由環境自行提供。可在已安裝 Python 套件時執行 `python -m taiwan_academic_report doctor`。技能讀取位置和套件安裝機制各自運作。
+
+## 在 Codex 或 Claude Code 叫用
+
+安裝完成後，從安裝時指定的研究專案資料夾開啟工作階段。以下提示貼到 AI 的對話輸入框。檔名請換成你專案裡的實際路徑。
+
+### Codex
+
+1. 在 Codex 桌面版或 VS Code 的 Codex 擴充套件開啟研究專案。若用終端機，在研究專案目錄執行 `codex`。
+2. 在對話開頭輸入 `$taiwan-academic-report`。Codex CLI 或 VS Code 擴充套件也可輸入 `$` 選取技能，或用 `/skills` 查看清單。
+3. 接著寫下要做的事、來源檔案和交付物，再送出。
+
+```text
+$taiwan-academic-report 請用 Review 模式審查 report.docx 的論證、證據與引用。保留原稿，交付審查結果與優先修正清單。
+```
+
+[Codex 官方技能叫用說明](https://learn.chatgpt.com/docs/build-skills)
+
+### Claude Code
+
+1. 在原本的研究專案目錄啟動 `claude`。
+2. 在 Claude Code 輸入 `/taiwan-academic-report`，空一格接上任務描述。也可以先輸入 `/`，在選單中搜尋技能名稱。
+
+```text
+/taiwan-academic-report 請用 Write 模式，依 research-notes.md 和 系所格式.pdf 起草繁體中文專題報告。缺少的證據請標待補充，交付 Word 與 Markdown。
+```
+
+[Claude Code 官方技能叫用說明](https://code.claude.com/docs/en/skills)
+
+### 提示裡要交代什麼
+
+附上來源檔案路徑、報告用途、允許修改的範圍和你要的輸出格式。有學校規範或教師意見時一併指定。可以直接說明需求，也可以明示模式。
+
+| 想做的事 | 提示重點 |
+| --- | --- |
+| `Review` 審查 | 指定要檢查的論證、證據、引用或格式，交代是否保留原稿。 |
+| `Write` 寫作 | 提供研究筆記、資料和格式要求，指定 Word 或 Markdown 等輸出。 |
+| `Revise` 修訂 | 提供原稿和教師意見，列明哪些章節可改。 |
+| `Format` 排版 | 提供 Word 範本或規範，說明需保留的文字、圖片及表格。 |
+| `Full` 完整處理 | 列出資料和寫作範圍，說明是否要查證文獻、套用格式與交付驗證紀錄。 |
+
+任務輸出預設放在研究專案的 `.academic-report/runs/<task-id>/`。找不到技能時，確認相應的 `.agents/skills/taiwan-academic-report/SKILL.md` 或 `.claude/skills/taiwan-academic-report/SKILL.md` 位於研究專案，再重新開啟工作階段。
 
 ## 任務操作
 
